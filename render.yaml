@@ -1,10 +1,10 @@
 services:
   - type: web
-    name: pinatype-backend
+    name: pinatype
     runtime: node
     plan: free
     region: frankfurt
-    buildCommand: npm install
+    buildCommand: npm install && npm run build
     startCommand: npm run start:prod
     envVars:
       - key: NODE_ENV
@@ -15,4 +15,7 @@ services:
         value: "*"
       - key: RATE_LIMIT_MAX
         value: "120"
+      - key: VITE_API_URL
+        value: https://pinatype.onrender.com
     healthCheckPath: /api/health
+

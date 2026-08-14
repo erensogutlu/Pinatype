@@ -27,8 +27,13 @@ const PORT = process.env.PORT || 5000;
 
 // Güvenlik Katmanları (OWASP & DoS Koruması)
 app.use(guvenlikBasliklari);
-app.use(cors());
+const corsOrigin = process.env.CORS_ORIGIN && process.env.CORS_ORIGIN !== '*'
+  ? process.env.CORS_ORIGIN.split(',').map(s => s.trim())
+  : true;
+app.use(cors({ origin: corsOrigin, credentials: true }));
 app.use(express.json({ limit: '2mb' }));
+
+
 app.use(girdiSanitizasyonu);
 app.use('/api', apiHizSinirlayici);
 

@@ -6,9 +6,11 @@
 
 import type { CariHesap, KasaIslem, StokUrun, Fatura } from '../types/muhasebe';
 
-export const API_BASE = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '')
-  ? `${(import.meta.env.VITE_API_URL as string).replace(/\/$/, '')}/api`
+const envUrl = (import.meta.env.VITE_API_URL as string | undefined)?.trim().replace(/\/+$/, '');
+export const API_BASE = envUrl
+  ? (envUrl.endsWith('/api') ? envUrl : `${envUrl}/api`)
   : '/api';
+
 
 export const apiService = {
   /**
