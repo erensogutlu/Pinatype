@@ -1,0 +1,23 @@
+{
+  "name": "Pinatype Ön Muhasebe",
+  "short_name": "Pinatype",
+  "description": "Modern, Hızlı ve Güvenilir Ön Muhasebe Yazılımı",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0E17",
+  "theme_color": "#C71140",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/logos.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
