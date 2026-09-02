@@ -259,6 +259,16 @@ body.light-mode aside {
   border-right-color: #E2E8F0 !important;
 }
 
+body.light-mode aside .sidebar-footer {
+  background-color: #FFFFFF !important;
+  border-top-color: #E2E8F0 !important;
+}
+
+body.light-mode aside .sidebar-footer-card {
+  background-color: #F8FAFC !important;
+  border-color: #E2E8F0 !important;
+}
+
 body.light-mode header {
   background-color: rgba(255, 255, 255, 0.95) !important;
   border-bottom-color: #E2E8F0 !important;
@@ -275,10 +285,41 @@ body.light-mode .pinatype-kart:hover {
   border-color: #CBD5E1 !important;
 }
 
+/* Light Mode İç Kartlar, Alt Kutular ve Modül İçi Siyah Blokların Düzeltilmesi */
+body.light-mode .bg-slate-900,
+body.light-mode .bg-slate-900\/60,
+body.light-mode .bg-slate-900\/80,
+body.light-mode .bg-slate-900\/90,
+body.light-mode .bg-slate-950,
+body.light-mode .bg-slate-800,
+body.light-mode .bg-slate-800\/50,
+body.light-mode .bg-slate-800\/60,
+body.light-mode .bg-slate-700,
+body.light-mode .bg-slate-700\/50,
+body.light-mode .bg-slate-700\/60,
+body.light-mode .bg-black\/75,
+body.light-mode .bg-black\/80 {
+  background-color: #F8FAFC !important;
+  border-color: #E2E8F0 !important;
+}
+
+/* Modal arka plan karartma (Backdrop Blur) */
+body.light-mode .fixed.inset-0.bg-black\/75,
+body.light-mode .fixed.inset-0.bg-black\/80,
+body.light-mode .fixed.inset-0.bg-black\/50 {
+  background-color: rgba(15, 23, 42, 0.45) !important;
+}
+
+/* Dropdown <option> Elemanları Aydınlık Tema */
+body.light-mode option {
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
+}
+
 body.light-mode .pinatype-input,
 body.light-mode .pinatype-select,
 body.light-mode textarea {
-  background-color: #F8FAFC !important;
+  background-color: #FFFFFF !important;
   border-color: #CBD5E1 !important;
   color: #0F172A !important;
 }
@@ -318,6 +359,8 @@ body.light-mode h1,
 body.light-mode h2,
 body.light-mode h3,
 body.light-mode h4,
+body.light-mode h5,
+body.light-mode h6,
 body.light-mode .text-white,
 body.light-mode .text-slate-100 {
   color: #0F172A !important;
@@ -346,12 +389,6 @@ body.light-mode .bg-white\/\[0\.04\],
 body.light-mode .bg-white\/\[0\.03\],
 body.light-mode .bg-white\/5 {
   background-color: #F1F5F9 !important;
-}
-
-body.light-mode .bg-slate-900\/80,
-body.light-mode .bg-slate-900,
-body.light-mode .bg-slate-800 {
-  background-color: #E2E8F0 !important;
 }
 
 /* Light Mode Rozet Yüksek Kontrast Stilleri */
@@ -389,7 +426,7 @@ body.light-mode .bg-gradient-to-r.from-\[\#C71140\] * {
   color: #FFFFFF !important;
 }
 
-/* Print (Yazdırılabilir e-Fatura) CSS Stilleri */
+/* Print (Yazdirilabilir e-Fatura) CSS Stilleri */
 @media print {
   body * {
     visibility: hidden;
@@ -422,6 +459,18 @@ body.light-mode .bg-gradient-to-r.from-\[\#C71140\] * {
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: rgba(199, 17, 64, 0.5);
 }
+body.light-mode * {
+  scrollbar-color: rgba(0, 0, 0, 0.2) rgba(241, 245, 249, 0.5);
+}
+body.light-mode ::-webkit-scrollbar-track {
+  background: rgba(241, 245, 249, 0.8);
+}
+body.light-mode ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+}
+body.light-mode ::-webkit-scrollbar-thumb:hover {
+  background: #C71140;
+}
 body.light-mode .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.15);
+  background: rgba(0, 0, 0, 0.2);
 }

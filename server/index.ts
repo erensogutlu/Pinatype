@@ -368,7 +368,7 @@ app.use(guvenliHataYonetici);
 
 if (process.env.NODE_ENV !== 'test') {
   const server = app.listen(PORT, () => {
-    console.log(`🚀 Pinatype Ön Muhasebe Sunucusu http://localhost:${PORT} üzerinde başarıyla çalışıyor. [Ortam: ${process.env.NODE_ENV || 'development'}]`);
+    console.log(`Pinatype Ön Muhasebe Sunucusu http://localhost:${PORT} üzerinde başarıyla çalışıyor. [Ortam: ${process.env.NODE_ENV || 'development'}]`);
   });
 
   const kapat = () => {

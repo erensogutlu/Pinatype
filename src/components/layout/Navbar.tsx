@@ -38,15 +38,27 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <header className="h-16 border-b border-white/10 bg-[#0A0E17]/95 backdrop-blur-xl sticky top-0 z-30 px-4 lg:px-6 flex items-center justify-between gap-3 shadow-xl select-none">
-      {/* SOL ALAN: Mobil Menü, Tarih & TCMB Kurları */}
-      <div className="flex items-center gap-2.5 shrink-0">
+    <header className="h-16 border-b border-white/10 bg-[#0A0E17]/95 backdrop-blur-xl sticky top-0 z-30 px-3 sm:px-4 lg:px-6 flex items-center justify-between gap-2 shadow-xl select-none max-w-full overflow-hidden">
+      {/* SOL ALAN: Mobil Menü, Mobil Arama, Tarih & TCMB Kurları */}
+      <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
         <button
           onClick={() => setMobilAcik(true)}
+          title="Menüyü Aç"
           className="lg:hidden p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-all shrink-0"
         >
           <Menu size={20} />
         </button>
+
+        {/* Mobil Arama Butonu */}
+        {onAramaAc && (
+          <button
+            onClick={onAramaAc}
+            title="Arama Yap (Ctrl+K)"
+            className="md:hidden p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-all shrink-0"
+          >
+            <Search size={19} />
+          </button>
+        )}
 
         {/* Günün Tarihi */}
         <div className="hidden sm:flex items-center gap-2 text-xs font-semibold text-slate-300 bg-white/[0.04] px-3 py-1.5 rounded-xl border border-white/10 whitespace-nowrap">
@@ -90,13 +102,13 @@ export const Navbar: React.FC<NavbarProps> = ({
       </div>
 
       {/* SAĞ ALAN: Kısayol + Tema Anahtarı + Hızlı Fatura Kes + Bildirim + Profil */}
-      <div className="flex items-center gap-2 shrink-0">
-        {/* Klavye Kısayolları Haritası Butonu */}
+      <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+        {/* Klavye Kısayolları Haritası Butonu (Masaüstü/Tablet) */}
         {onKisayolAc && (
           <button
             onClick={onKisayolAc}
             title="Klavye Kısayolları Rehberi (?)"
-            className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-all shrink-0"
+            className="hidden sm:flex p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-all shrink-0"
           >
             <Keyboard size={18} />
           </button>
@@ -111,13 +123,14 @@ export const Navbar: React.FC<NavbarProps> = ({
           {tema === 'dark' ? <Sun size={18} /> : <Moon size={18} className="text-blue-400" />}
         </button>
 
-        {/* Hızlı Fatura Kes Butonu */}
+        {/* Hızlı Fatura Kes Butonu (Mobil için İkon, Masaüstü için Metin) */}
         <button
           onClick={() => setAktifSekme('fatura')}
-          className="btn-pinatype text-xs py-2 px-3 rounded-xl hidden sm:flex items-center gap-1.5 font-bold shadow-lg shadow-[#C71140]/20 hover:scale-[1.02] transition-all whitespace-nowrap shrink-0"
+          title="Hızlı Fatura Kes"
+          className="btn-pinatype text-xs py-2 px-2.5 sm:px-3 rounded-xl flex items-center gap-1.5 font-bold shadow-lg shadow-[#C71140]/20 hover:scale-[1.02] transition-all whitespace-nowrap shrink-0"
         >
-          <Plus size={15} className="shrink-0" />
-          <span className="whitespace-nowrap">Hızlı Fatura Kes</span>
+          <Plus size={16} className="shrink-0" />
+          <span className="hidden md:inline whitespace-nowrap">Hızlı Fatura Kes</span>
         </button>
 
         {/* Bildirim Zili & Çekmece Tetikleyicisi */}
@@ -136,12 +149,12 @@ export const Navbar: React.FC<NavbarProps> = ({
           )}
         </button>
 
-        {/* Güvenli Ekran Kilidi Butonu */}
+        {/* Güvenli Ekran Kilidi Butonu (Masaüstü/Tablet) */}
         {onKilitAc && (
           <button
             onClick={onKilitAc}
             title="Ekranı Güvenli Kilitle"
-            className="p-2 rounded-xl text-slate-400 hover:text-amber-400 hover:bg-white/10 transition-all shrink-0"
+            className="hidden sm:flex p-2 rounded-xl text-slate-400 hover:text-amber-400 hover:bg-white/10 transition-all shrink-0"
           >
             <Lock size={17} />
           </button>
@@ -149,7 +162,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Aktif Kullanıcı Rozet Kartı */}
         {aktifKullanici && (
-          <div className="flex items-center gap-2 pl-2.5 border-l border-white/10 whitespace-nowrap shrink-0">
+          <div className="flex items-center gap-2 pl-1.5 sm:pl-2.5 border-l border-white/10 whitespace-nowrap shrink-0">
             <div className={`w-8 h-8 rounded-full bg-gradient-to-tr ${aktifKullanici.avatarColor} flex items-center justify-center text-white font-bold text-xs shadow-md ring-2 ring-[#C71140]/40 shrink-0`}>
               {aktifKullanici.adSoyad.charAt(0)}
             </div>

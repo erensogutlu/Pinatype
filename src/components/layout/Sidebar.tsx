@@ -89,23 +89,26 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobilAcik, setMobilAcik }) => 
       )}
 
       <aside
-        className={`fixed top-0 bottom-0 left-0 z-50 w-64 bg-[#0A0E17]/95 border-r border-white/10 flex flex-col justify-between transition-transform duration-300 ease-in-out lg:translate-x-0 ${
+        className={`fixed top-0 bottom-0 left-0 z-50 w-64 h-full h-[100dvh] bg-[#0A0E17]/95 backdrop-blur-xl border-r border-white/10 flex flex-col justify-between transition-transform duration-300 ease-in-out lg:translate-x-0 ${
           mobilAcik ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         {/* Header */}
-        <div className="h-16 px-6 border-b border-white/10 flex items-center justify-between shrink-0">
-          <Logo size="md" />
+        <div className="h-16 px-4 border-b border-white/10 flex items-center justify-between shrink-0 gap-2">
+          <div className="flex items-center min-w-0">
+            <Logo size="sm" />
+          </div>
           <button
             onClick={() => setMobilAcik(false)}
-            className="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10"
+            title="Menüyü Kapat"
+            className="lg:hidden p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 shrink-0 transition-colors"
           >
-            <X size={18} />
+            <X size={20} />
           </button>
         </div>
 
         {/* Scrollable Menu Items */}
-        <nav className="p-3 space-y-1 overflow-y-auto flex-1 custom-scrollbar">
+        <nav className="p-3 space-y-1 overflow-y-auto flex-1 min-h-0 custom-scrollbar">
           {izinliMenuler.map(menu => {
             const Ikon = menu.ikon;
             const aktif = aktifSekme === menu.id;
@@ -131,9 +134,9 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobilAcik, setMobilAcik }) => 
         </nav>
 
         {/* Footer Profile */}
-        <div className="p-3 border-t border-white/10 shrink-0">
+        <div className="p-3 border-t border-white/10 shrink-0 bg-[#0A0E17]/95 sidebar-footer z-10">
           {aktifKullanici && (
-            <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/5 flex items-center justify-between">
+            <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/5 sidebar-footer-card flex items-center justify-between">
               <div className="flex items-center gap-2.5 overflow-hidden">
                 <div className={`w-7 h-7 rounded-full bg-gradient-to-tr ${aktifKullanici.avatarColor} flex items-center justify-center text-white font-bold text-[10px] shrink-0`}>
                   {aktifKullanici.adSoyad.charAt(0)}
